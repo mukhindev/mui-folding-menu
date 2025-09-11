@@ -153,6 +153,9 @@ function FoldingMenuBranch(props: FoldingMenuBranchProps) {
         <FoldingMenuItem data-component="FoldingMenu/Button">
           <FoldingMenuButton
             data-component="FoldingMenu/Button"
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={`submenu-${item.id}`}
             color={item.color ?? color}
             startIcon={icon ?? defaultIcon}
             onClick={() => toggleMenuItems(new Set([item.id]))}
@@ -167,7 +170,7 @@ function FoldingMenuBranch(props: FoldingMenuBranchProps) {
           data-component="FoldingMenu/Children"
           in={openMenuItemIds.has(item.id)}
         >
-          <FoldingMenuContainer indent>
+          <FoldingMenuContainer indent id={`submenu-${item.id}`}>
             {item.children.map((item, index) => {
               return (
                 <FoldingMenuBranch
