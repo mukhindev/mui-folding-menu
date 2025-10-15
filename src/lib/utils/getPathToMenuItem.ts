@@ -7,6 +7,10 @@ export function getPathToMenuItem(
 ): Set<string> {
   function dfs(nodes: FoldingMenuItem[], path: string[]): string[] | null {
     for (const node of nodes) {
+      if (node === undefined || node === null || node === false) {
+        continue;
+      }
+
       const newPath = [...path, node.id];
 
       if (node.id === targetId) {

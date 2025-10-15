@@ -43,4 +43,7 @@ export type FoldingMenuItem =
   | FoldingMenuButton
   | FoldingMenuChildren
   | FoldingMenuRenderer
-  | FoldingMenuLoader;
+  | FoldingMenuLoader
+  | false
+  | null
+  | undefined;

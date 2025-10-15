@@ -5,16 +5,10 @@ import type { ButtonProps } from "@mui/material";
 import { alpha } from "@mui/material";
 import { Box } from "@mui/material";
 import { Button, Collapse, Divider, styled } from "@mui/material";
-import type { Ref } from "react";
+import { Ref, useEffect } from "react";
 import { useRef } from "react";
 import { useCallback, useImperativeHandle } from "react";
-import {
-  Fragment,
-  forwardRef,
-  isValidElement,
-  useEffect,
-  useState,
-} from "react";
+import { Fragment, forwardRef, isValidElement, useState } from "react";
 import { useFoldingMenu } from "./context/useFoldingMenu";
 import type { FoldingMenuExtendButton } from "./types/FoldingMenuExtendButton";
 import type { FoldingMenuItem } from "./types/FoldingMenuItem";
@@ -105,10 +99,25 @@ function FoldingMenuBranch(props: FoldingMenuBranchProps) {
   const { activeMenuItemId, openMenuItemIds, toggleMenuItems } =
     useFoldingMenu();
 
+  if (item === null) {
+    return null;
+  }
+
+  if (item === undefined) {
+    return null;
+  }
+
+  if (item === false) {
+    return null;
+  }
+
   if (Array.isArray(item)) {
+    const isEmpty =
+      item.filter((el) => (el ? (el.show ?? true) : false)).length === 0;
+
     return (
       <Fragment>
-        {!first && (
+        {!first && !isEmpty && (
           <FoldingMenuDivider
             data-component="FoldingMenu/Divider"
             orientation="horizontal"
@@ -163,7 +172,7 @@ function FoldingMenuBranch(props: FoldingMenuBranchProps) {
             component={extensionElement?.type}
             {...extensionElement?.props}
           >
-            <FoldingMenuText>{item.label}</FoldingMenuText>
+            <FoldingMenuText data-label>{item.label}</FoldingMenuText>
           </FoldingMenuButton>
         </FoldingMenuItem>
         <Collapse
@@ -220,7 +229,7 @@ function FoldingMenuBranch(props: FoldingMenuBranchProps) {
           component={extensionElement?.type}
           {...extensionElement?.props}
         >
-          <FoldingMenuText>{item.label}</FoldingMenuText>
+          <FoldingMenuText data-label>{item.label}</FoldingMenuText>
         </FoldingMenuButton>
       </FoldingMenuItem>
     );
@@ -290,7 +299,7 @@ function AsyncFoldingMenuItem(props: AsyncNodeProps) {
         }
         color={color}
       >
-        <FoldingMenuText>{label}</FoldingMenuText>
+        <FoldingMenuText data-label>{label}</FoldingMenuText>
       </FoldingMenuLoaderFallback>
     </FoldingMenuItem>
   );
@@ -335,6 +344,7 @@ const FoldingMenuText = styled("span")(() => ({
   overflow: "hidden",
   whiteSpace: "nowrap",
   minWidth: 0,
+  lineHeight: 1.2,
 }));
 
 const FoldingMenuDivider = styled(Divider)(() => ({
